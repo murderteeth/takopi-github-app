@@ -15,6 +15,9 @@ A [takopi](https://takopi.dev) plugin that gives your bot its own GitHub identit
    - **Homepage URL:** anything (e.g. your repo URL)
    - **Webhook:** uncheck "Active" (not needed)
    - **Permissions > Repository > Contents:** Read and write
+   - **Permissions > Repository > Issues:** Read and write
+   - **Permissions > Repository > Pull requests:** Read and write
+   - **Permissions > Repository > Workflows:** Read and write
 3. Click **Create GitHub App**
 4. Note the **App ID** from the app's settings page
 5. Note the **app slug** from the URL (e.g. `github.com/settings/apps/<app-slug>`)
@@ -95,4 +98,5 @@ This means it works with all engine backends (claude, codex, opencode, pi) witho
 
 - Only works with HTTPS git remotes. If your project uses SSH remotes, the credential helper won't apply — `/ghapp setup` will warn you.
 - Co-authored-by attribution is best-effort — it relies on the agent following the prompt instruction. The app identity on commits is always reliable.
+- Branch protection rules apply to GitHub Apps the same as users. The bot cannot push to or merge into protected branches unless explicitly added to the branch's allow list.
 - Keep your `.pem` file outside of any git repo.
