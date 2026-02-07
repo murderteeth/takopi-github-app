@@ -26,8 +26,16 @@ A [takopi](https://takopi.dev) plugin that gives your bot its own GitHub identit
 
 ## Install
 
+From your takopi project directory:
+
 ```sh
-uv pip install takopi-github-app
+uv pip install path/to/takopi-github-app
+```
+
+For development, use an editable install so code changes take effect without reinstalling:
+
+```sh
+uv pip install -e path/to/takopi-github-app
 ```
 
 ## Configure
