@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "takopi-github-app"
+version = "0.1.0"
+description = "GitHub App identity plugin for takopi"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "takopi>=0.14",
+    "PyJWT[crypto]>=2.8",
+]
+
+[project.entry-points."takopi.command_backends"]
+ghapp = "takopi_github_app.backend:BACKEND"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "pytest-asyncio>=0.26",
+    "cryptography>=44",
+]
